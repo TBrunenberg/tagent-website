@@ -146,6 +146,8 @@
   .band{height:560px!important}
   .band-old{width:68%!important;left:4%!important;top:4%!important}
   .band-new{width:66%!important;right:4%!important;bottom:4%!important;z-index:2}
+  .band-new{display:flex!important;flex-direction:column;align-items:flex-end}
+  .band-new>.win{width:100%}
   /* fotosecties met graphic: minder witruimte */
   section.media{padding-block:72px!important}
   section.media .orbit-wrap{width:88%!important}
