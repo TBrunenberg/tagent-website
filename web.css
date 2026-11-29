@@ -104,3 +104,49 @@
 
 .svc:first-child{border-top:0}
 .scrim-fade{background:linear-gradient(180deg,rgba(12,12,10,.25) 0%,rgba(12,12,10,0) 30%,rgba(12,12,10,.2) 55%,rgba(12,12,10,.85) 82%,#0C0C0A 100%)}
+
+/* ===== Telefoon compact (29-11): alleen <=760px, computer ongewijzigd ===== */
+@media (max-width:760px){
+  /* swipebare kaarten */
+  .m-swipe{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:16px!important;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:0 20px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .m-swipe::-webkit-scrollbar{display:none}
+  .m-swipe>*{flex:0 0 84%!important;width:84%!important;scroll-snap-align:center;min-width:0}
+  .m-dots{display:flex;justify-content:center;gap:8px;margin-top:18px}
+  .m-dots span{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.25;transition:opacity .3s,transform .3s}
+  .m-dots span.on{opacity:.9;transform:scale(1.3)}
+  .m-unstick{position:static!important}
+  /* proceskaarten: graphic compacter */
+  .m-proc .card .scene{height:300px!important;min-height:0!important}
+  .m-proc .card .scene>*:not(img){transform:scale(.7);transform-origin:center}
+  .m-proc .card>div:last-child{padding:22px!important}
+  /* diensten als kaarten */
+  .m-svcs .svc{display:flex!important;flex-direction:column!important;gap:18px!important;padding:0!important;border-top:0!important}
+  .m-svcs .svc-txt{flex:none!important;width:100%}
+  .m-svcs .svc-vis{order:-1;flex:none!important;width:100%;height:270px!important;min-height:0!important;padding:16px!important;border-radius:20px;overflow:hidden}
+  .m-svcs .svc-vis>div{width:100%!important;max-width:340px;transform:scale(.8);transform-origin:center;flex:none}
+  /* Voor elke zaak: gewoon swipen i.p.v. lang meescrollen */
+  .hs-section{height:auto!important;view-timeline-name:none}
+  .hs-sticky{position:relative!important;height:auto!important;overflow:visible!important;display:block!important}
+  .hs-track{animation:none!important;transform:none!important;width:auto!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;margin-inline:-20px;padding:0 20px 8px!important;scrollbar-width:none}
+  .hs-track::-webkit-scrollbar{display:none}
+  .hs-track>*{width:78vw!important;scroll-snap-align:center}
+  /* scrolleffecten korter */
+  .words-scope{height:1150px!important}
+  /* lijsten strakker */
+  .m-steps{grid-template-columns:1fr 1fr!important;gap:28px 20px!important}
+  .m-steps .count{font-size:44px!important}
+  .m-steps .count~*{font-size:15px}
+  .m-deals>*{padding-block:18px!important}
+  section.wrap:has(.m-steps),section.wrap:has(.m-deals){padding-block:56px!important;gap:36px!important}
+  .light>.wrap{padding-block:72px!important;gap:32px!important}
+  /* compacte footer */
+  .m-foot{padding-top:64px!important;gap:36px!important}
+  .m-foot-cta,.m-wordmark{display:none!important}
+  /* voor/na-band compacter (overlappend i.p.v. onder elkaar) */
+  .band{height:560px!important}
+  .band-old{width:68%!important;left:4%!important;top:4%!important}
+  .band-new{width:66%!important;right:4%!important;bottom:4%!important;z-index:2}
+  /* fotosecties met graphic: minder witruimte */
+  section.media{padding-block:72px!important}
+  section.media .orbit-wrap{width:88%!important}
+}

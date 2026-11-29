@@ -130,9 +130,9 @@ def footer():
     col = lambda title, items: '<div style="display: flex; flex-direction: column; gap: 4px"><span class="label" style="margin-bottom: 12px">' + title + '</span>' + "".join(
         f'<a class="ulink" href="{h}">{t}</a>' if h else f'<span style="padding-block: 10px; color: #A19C93">{t}</span>' for h, t in items) + '</div>'
     return f'''
-<footer class="wrap" style="padding-top: 120px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 80px">
+<footer class="wrap m-foot" style="padding-top: 120px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 80px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 56px">
-<div style="flex: 1 1 280px; max-width: 22rem; display: flex; flex-direction: column; gap: 20px">
+<div class="m-foot-cta" style="flex: 1 1 280px; max-width: 22rem; display: flex; flex-direction: column; gap: 20px">
 <p class="h3" style="font-size: 28px">Jouw website, maar dan <em class="serif-i">beter.</em></p>
 <a class="btn btn-light btn-sm" href="kennismaking.html" style="align-self: flex-start">Plan een kennismaking<span class="arr">{ARR14}</span></a>
 </div>
@@ -142,7 +142,7 @@ def footer():
 {col("Contact", [("kennismaking.html", "Kennismaking"), ("mailto:" + EMAIL, EMAIL), (TEL_HREF, TEL)])}
 </div>
 </div>
-<div aria-hidden="true" style="font-weight: 600; font-size: clamp(60px, 17vw, 300px); line-height: 1; letter-spacing: -.07em; color: #1E1D1A; user-select: none; white-space: nowrap; overflow: hidden; padding-bottom: .12em; margin-bottom: -.2em">{BRAND}</div>
+<div class="m-wordmark" aria-hidden="true" style="font-weight: 600; font-size: clamp(60px, 17vw, 300px); line-height: 1; letter-spacing: -.07em; color: #1E1D1A; user-select: none; white-space: nowrap; overflow: hidden; padding-bottom: .12em; margin-bottom: -.2em">{BRAND}</div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(238,234,227,.12)">
 <span class="label">© 2026 {FULL}</span>
 <span style="display: flex; flex-wrap: wrap; gap: 24px"><a class="label" href="privacy.html">Privacy</a><a class="label" href="kennismaking.html">Contact</a></span>
@@ -180,6 +180,7 @@ def tail(logic_body="", height=6000):
 </script>
 <script src="assets/runtime.js"></script>
 <script>(function(){{var d=document.documentElement,f=function(){{d.classList.add('go')}};if(document.readyState==='complete')setTimeout(f,300);else addEventListener('load',function(){{setTimeout(f,300)}})}})();</script>
+<script>(function(){{if(!matchMedia('(max-width:760px)').matches)return;document.querySelectorAll('.m-swipe').forEach(function(t){{var n=t.children.length;if(n<2)return;var d=document.createElement('div');d.className='m-dots';d.setAttribute('aria-hidden','true');for(var i=0;i<n;i++){{var b=document.createElement('span');if(!i)b.className='on';d.appendChild(b)}}t.after(d);t.addEventListener('scroll',function(){{var w=t.children[0].getBoundingClientRect().width+16,k=Math.round(t.scrollLeft/w);[].forEach.call(d.children,function(x,j){{x.className=j===k?'on':''}})}},{{passive:true}})}})}})();</script>
 <script>
 (function () {{
   var tr = document.getElementById('tr'), de = document.documentElement;
@@ -511,13 +512,13 @@ home = head(f"{FULL} – Webdesign en websites voor ondernemers",
 <section class="light">
 <div class="wrap" style="padding-block: 160px; display: flex; flex-wrap: wrap; gap: 64px 80px">
 <div style="flex: 1 1 340px; min-width: 0">
-<div style="position: sticky; top: 140px; display: flex; flex-direction: column; gap: 28px">
+<div class="m-unstick" style="position: sticky; top: 140px; display: flex; flex-direction: column; gap: 28px">
 <h2 class="h2">Van eerste ontwerp tot <em class="serif-i">eigen</em> beheer.</h2>
 <p class="body muted" style="max-width: 26rem">Een website die er goed uitziet, is pas het begin. Het moet kloppen, werken op elk scherm en makkelijk bij te houden zijn.</p>
 <a class="ulink" href="diensten.html" style="align-self: flex-start">Bekijk alle diensten {ARR}</a>
 </div>
 </div>
-<div style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div class="m-swipe m-proc" style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 {card("01", "Ontwerp vanuit de huidige site", "Alle benodigde pagina's, knoppen en links gaan mee, net als reserveringen, formulieren en downloads. Teksten kunnen meeverhuizen, indien gewenst.", scene1)}
 {card("02", "Samen doorlopen, tot alles klopt", "Het ontwerp wordt samen doorgelopen en bijgeschaafd. Pas als alles klopt, volgt de oplevering.", scene2)}
 {card("03", "Zelf aanpassen via een beheerscherm", "Teksten, foto's en openingstijden zelf bijwerken, binnen de vaste lay-out. Een pagina tijdelijk niet nodig? Uitzetten, en hij verdwijnt uit menu en links.", scene3, ("diensten.html#beheerscherm", "Meer over het beheerscherm"))}
@@ -574,7 +575,7 @@ home = head(f"{FULL} – Webdesign en websites voor ondernemers",
 </div>
 <a class="ulink" href="werkwijze.html">Lees de werkwijze {ARR}</a>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px 32px">{steps_html}</div>
+<div class="m-steps" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px 32px">{steps_html}</div>
 </section>
 
 <!-- 08 AFSPRAKEN -->
@@ -583,7 +584,7 @@ home = head(f"{FULL} – Webdesign en websites voor ondernemers",
 <h2 class="h2" style="max-width: 16ch">Afspraken die <em class="serif-i">kloppen.</em></h2>
 <a class="ulink" href="werkwijze.html#vragen">Veelgestelde vragen {ARR}</a>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 28px">{prom_html}</div>
+<div class="m-deals" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 28px">{prom_html}</div>
 </section>
 ''' + cta_block('Begin met <em class="serif-i">één</em> gesprek.', "Een korte kennismaking, met de link van de huidige site erbij. Daarna volgt een eerlijk advies over wat beter kan.") + footer() + tail(height=11000)
 pages["index.html"] = home
@@ -639,12 +640,14 @@ plan_vis = f'''<img class="plx" src="assets/d6.webp" alt="">
 diensten = head(f"{FULL} – Diensten", "Nieuwe website, redesign van je huidige site, beheerscherm, livegang op je eigen domein en beheer.") + nav("diensten.html") + page_hero(
     ["Alles voor een site", 'die <em class="serif-i">werkt.</em>'],
     "Van nieuw ontwerp tot livegang op het eigen domein. Daarna een beheerscherm om alles zelf bij te houden.", "d1.webp", visual=DIENSTEN_VIS) + f'''
-<section class="wrap" style="padding-top: 40px; padding-bottom: 80px">
+<section class="wrap m-svcs" style="padding-top: 40px; padding-bottom: 80px">
+<div class="m-swipe">
 {svc("nieuw", "01 — Nieuwe website", 'Een nieuwe <em class="serif-i">website.</em>', "Nog geen site, of één die niet meer past? Een ontwerp vanaf de basis, afgestemd op merk en klanten.", ["Ontwerp in de eigen huisstijl", "Eigen teksten en foto's, geen stockbeeld", "Werkt op telefoon, tablet en laptop"], wire)}
 {svc("redesign", "02 — Redesign", 'De huidige site, <em class="serif-i">vernieuwd.</em>', "De bestaande site is de basis. Alles wat nodig is gaat mee, in een moderne lay-out met rustige beweging.", ["Alle benodigde pagina's, foto's en links mee, teksten indien gewenst", "Reserverings- en boekingsmodules overgenomen", "Oude adressen blijven werken of worden doorverwezen"], redesign_vis)}
 {svc("beheerscherm", "03 — Beheerscherm", 'Zelf aanpassen, <em class="serif-i">zonder</em> gedoe.', "Na akkoord krijgt de site een beheerscherm. De lay-out blijft precies zoals ontworpen; alleen de inhoud is aan te passen.", ["Alle pagina's bewerkbaar: teksten, foto's, openingstijden", "Pagina's verbergen of weer tonen", "Inloggen met eigen e-mailadres en wachtwoord", "Een proefversie om eerst rustig te oefenen"], admin_vis)}
 {svc("livegang", "04 — Livegang", 'Online op het <em class="serif-i">eigen</em> domein.', "De site gaat online en het domein wordt gekoppeld. E-mail op dat domein blijft gewoon werken.", ["Domein blijft op eigen naam", "Beveiligde verbinding (HTTPS)", "Lettertypes zelf gehost, netjes voor de privacy"], live_vis)}
 {svc("beheer", "05 — Beheer", 'Daarna, alles <em class="serif-i">geregeld.</em>', "Beheer per maand of per jaar, met hulp bij het aanpassen, opstellen en toevoegen van pagina's en functies. Liever alles zelf doen? Dan kan ook alleen de website met beheerscherm, zonder maand- of jaarkosten.", ["Beheer per maand of per jaar", "Hulp bij nieuwe pagina's, functies en aanpassingen", "Of alleen website en beheerscherm, zonder vaste kosten", "Bij opzegging wordt de site overgedragen"], plan_vis)}
+</div>
 </section>
 ''' + cta_block('Welke aanpak past bij <em class="serif-i">jou?</em>', "Een kort gesprek maakt duidelijk wat er nodig is. Daarna volgt een voorstel én eerste ontwerp op maat.") + footer() + tail(height=7000)
 pages["diensten.html"] = diensten

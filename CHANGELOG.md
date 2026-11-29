@@ -1,5 +1,8 @@
 # CHANGELOG – Tagent website
 
+## 2026-11-29
+- Telefoonversie compacter (alleen ≤760 px, computer ongewijzigd): proceskaarten, diensten en "Voor elke zaak" als swipebare kaarten met bolletjes; graphics op mobiel kleiner; scroll-statement korter; vijf stappen in twee kolommen; minder witruimte; compacte footer zonder dubbele CTA en woordmerk. Home van 19,5 naar 10,6 schermlengtes, Diensten van 9,8 naar 3,7, Over ons van 10 naar 8.
+
 ## 2026-11-23
 - Live gezet op tagent.nl (HTTPS, www-doorverwijzing), DecapBridge-login op tagent.nl/admin, Search Console geverifieerd + sitemap.
 - PageSpeed gaf NO_FCP (geen eerste weergave gemeten): bewegende achtergrondfoto's (Ken Burns) starten nu pas na het laden en de JSON-LD staat onderaan de pagina. Lighthouse lokaal: 96–98 prestaties, 100 toegankelijkheid, 96 praktisch, 100 SEO.
