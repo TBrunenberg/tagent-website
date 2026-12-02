@@ -1,0 +1,8 @@
+# Volgorde van de secties op deze pagina. Beheer via /admin (Secties per pagina).
+secties:
+- type: vast
+  sectie: van-gesprek-tot-live
+- type: vast
+  sectie: goed-om-te-weten
+- type: vast
+  sectie: klaar-voor-een-nieuwe-site

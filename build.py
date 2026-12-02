@@ -30,6 +30,10 @@ CF_BEACON_TOKEN = "b77a92f44194496d83519bd35d848ebf"  # sitetoken van Cloudflare
 WEB3FORMS_KEY = "90442949-4984-4ba2-aca1-3da9a889248d"  # toegangssleutel van web3forms.com (gekoppeld aan info@tagent.nl); leeg = verzenden via e-mailprogramma
 MENU = [("index.html", "Home"), ("diensten.html", "Diensten"), ("werkwijze.html", "Werkwijze"),
         ("over-ons.html", "Over ons"), ("kennismaking.html", "Kennismaking")]
+# Extra pagina's uit het beheerscherm (content/extra-paginas): online = gebouwd, in_menu = voor Kennismaking in het menu
+import blocks
+EXTRA = [p for p in blocks.load_pages() if p["online"]]
+MENU = MENU[:-1] + [(p["file"], p["titel"]) for p in EXTRA if p.get("in_menu", True)] + MENU[-1:]
 
 def btn(href, text, kind="light", sm=False, arrow=True):
     cls = f"btn btn-{kind}" + (" btn-sm" if sm else "")
@@ -139,7 +143,7 @@ def footer():
 <div style="flex: 2 1 520px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px">
 {col("Diensten", [("diensten.html#nieuw", "Nieuwe website"), ("diensten.html#redesign", "Redesign"), ("diensten.html#beheerscherm", "Beheerscherm"), ("diensten.html#beheer", "Beheer")])}
 {col("Werkwijze", [("werkwijze.html", "Zo werkt het"), ("werkwijze.html#vragen", "Veelgestelde vragen"), ("over-ons.html", "Over ons")])}
-{col("Contact", [("kennismaking.html", "Kennismaking"), ("mailto:" + EMAIL, EMAIL), (TEL_HREF, TEL)])}
+{col("Contact", [("kennismaking.html", "Kennismaking"), ("mailto:" + EMAIL, EMAIL), (TEL_HREF, TEL)])}{chr(10) + col("Meer", [(p["file"], p["titel"]) for p in EXTRA if p.get("in_footer", True)]) if any(p.get("in_footer", True) for p in EXTRA) else ""}
 </div>
 </div>
 <div class="m-wordmark" aria-hidden="true" style="font-weight: 600; font-size: clamp(60px, 17vw, 300px); line-height: 1; letter-spacing: -.07em; color: #1E1D1A; user-select: none; white-space: nowrap; overflow: hidden; padding-bottom: .12em; margin-bottom: -.2em">{BRAND}</div>
@@ -1085,6 +1089,16 @@ pages["404.html"] = head(f"{FULL} – Pagina niet gevonden", "Deze pagina bestaa
 </section>
 """ + footer() + tail(height=2000)
 
+# ---------- extra pagina's (bouwblokken) ----------
+blocks.setup(ARR, ARR14, words, lambda t, l: cta_block(t, l))
+for _p in EXTRA:
+    _lines = [blocks.fmt_title(l) for l in str(_p.get("hero_titel") or _p["titel"]).strip().split("\n") if l.strip()]
+    _seo = _p.get("seo") or {}
+    _img = blocks.img_src(_p.get("hero_foto"), "hero.webp")
+    _hero = page_hero(_lines, blocks.fmt_inline(_p.get("hero_tekst") or ""), "x").replace('src="assets/x"', f'src="{_img}"')
+    pages[_p["file"]] = head(_seo.get("titel") or f'{_p["titel"]} | {FULL}', _seo.get("omschrijving") or _re.sub(r"<[^>]+>|\*", "", str(_p.get("hero_tekst") or _p["titel"])).replace(chr(34), "")[:155]) + nav(_p["file"]) + _hero + blocks.render(_p.get("blokken")) + footer() + tail(height=5000)
+    CRUMB[_p["file"]] = _p["titel"]
+
 FINISHED = {}
 for name, html in pages.items():
     html = finish(name, html)
@@ -1096,11 +1110,15 @@ for name, html in pages.items():
 # ---------- beheerscherm: inhoud toepassen ----------
 if "--init" in sys.argv or not os.path.exists(os.path.join(cms.CONTENT, ".schema.json")):
     cms.init(FINISHED, CONSTS, SEO_META)
-HIDDEN = cms.hidden_pages()
+HIDDEN = cms.hidden_pages() | {p["file"] for p in blocks.load_pages() if not p["online"]}  # gearchiveerde extra pagina's: links ernaartoe verdwijnen
+SECS = {n: blocks.find_sections(n, h) for n, h in FINISHED.items() if n in blocks.SECTION_PAGES}
+blocks.save_index(SECS)
+blocks.ensure_section_files(SECS)
 for name, html in FINISHED.items():
     if name in HIDDEN:
         continue
     html = cms.apply(name, html, CONSTS, HIDDEN)
+    html = blocks.arrange(name, html, [sid for sid, _ in SECS.get(name, [])])
     if CF_BEACON_TOKEN and name != "over-mij.html":
         # Cloudflare Web Analytics: geen cookies/opslag, type=module laadt uitgesteld (blokkeert de pagina niet)
         html = html.replace("</body>", '<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "' + CF_BEACON_TOKEN + '", "spa": false}\'></script>\n</body>', 1)
@@ -1124,8 +1142,9 @@ if os.path.isdir(_up):
 import admin as _admin
 _admin.write(OUT, SITE, DECAP_REPO, DECAP_IDENTITY_URL, DECAP_GATEWAY_URL)
 
-INDEX = [n for n in ["index.html", "diensten.html", "werkwijze.html", "over-ons.html", "kennismaking.html", "privacy.html"] if n not in HIDDEN]
+INDEX = [n for n in ["index.html", "diensten.html", "werkwijze.html", "over-ons.html", "kennismaking.html", "privacy.html"] if n not in HIDDEN] + [p["file"] for p in EXTRA]
 PRIO = {"index.html": "1.0", "diensten.html": "0.9", "werkwijze.html": "0.8", "over-ons.html": "0.7", "kennismaking.html": "0.8", "privacy.html": "0.3"}
+PRIO.update({p["file"]: "0.6" for p in EXTRA})
 with open(f"{OUT}/sitemap.xml", "w", encoding="utf-8") as fh:
     fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
              "".join(f"  <url><loc>{url_of(n)}</loc><lastmod>{LASTMOD}</lastmod><priority>{PRIO[n]}</priority></url>\n" for n in INDEX) + "</urlset>\n")
@@ -1165,7 +1184,7 @@ llms = f"""# {FULL}
 - [Over ons]({SITE}/over-ons.html)
 - [Kennismaking]({SITE}/kennismaking.html)
 - [Privacyverklaring]({SITE}/privacy.html)
-"""
+""" + "".join(f"- [{p['titel']}]({SITE}/{p['file']})\n" for p in EXTRA) + """"""
 with open(f"{OUT}/llms.txt", "w", encoding="utf-8") as fh:
     fh.write(llms)
 print("ok", list(pages))

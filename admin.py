@@ -75,6 +75,9 @@ def _repo_files():
             for part in rel[:-1]:
                 node = node.setdefault(part, {})
             node[rel[-1]] = {"content": open(os.path.join(d, f), encoding="utf-8").read()}
+    # test-repo zoekt mappen (folder-collecties) op het volledige pad als sleutel
+    if "extra-paginas" in tree.get("content", {}):
+        tree["content/extra-paginas"] = tree["content"]["extra-paginas"]
     return tree
 
 

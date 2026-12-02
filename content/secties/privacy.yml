@@ -1,0 +1,4 @@
+# Volgorde van de secties op deze pagina. Beheer via /admin (Secties per pagina).
+secties:
+- type: vast
+  sectie: wie-we-zijn

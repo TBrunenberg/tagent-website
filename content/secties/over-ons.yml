@@ -1,0 +1,12 @@
+# Volgorde van de secties op deze pagina. Beheer via /admin (Secties per pagina).
+secties:
+- type: vast
+  sectie: een-goede-website-voelt-vanzelfsprekend-
+- type: vast
+  sectie: waarom-tagent
+- type: vast
+  sectie: drie-vaste-uitgangspunten
+- type: vast
+  sectie: achter-tagent
+- type: vast
+  sectie: laten-we-kennismaken

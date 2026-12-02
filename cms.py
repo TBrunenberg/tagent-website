@@ -440,4 +440,6 @@ def decap_config(site_url, repo, backend):
             {"label": "Pagina's: teksten, foto's en graphics", "name": "teksten", "files": files},
         ],
     }
+    import blocks  # bouwblokken: secties verplaatsen/toevoegen + extra pagina's
+    cfg["collections"] += blocks.decap_collections()
     return cfg

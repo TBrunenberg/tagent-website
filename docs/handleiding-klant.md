@@ -31,3 +31,16 @@ Op **tagent.nl/admin/demo** staat een proefversie: alles werkt, maar er wordt ni
 
 ## Hulp nodig?
 Mail naar info@tagent.nl of bel +31 (0)6 1554 1022.
+
+
+## Secties verplaatsen of toevoegen
+1. Ga naar **Secties per pagina** en kies een pagina.
+2. Versleep een sectie aan de streepjes om de volgorde te veranderen. Met het kruisje haal je een sectie weg; met "Tijdelijk verbergen" blijft hij bewaard maar niet zichtbaar.
+3. Nieuwe sectie: klik op de knop bovenaan de lijst en kies een type (bijv. "Tekst met foto" of "Kaarten"). Een weggehaalde ontwerpsectie zet je terug met "Bestaande sectie (uit het ontwerp)".
+4. Opmaak in teksten: `*woord*` = cursief slotwoord, `**woord**` = vet, `[tekst](pagina.html)` = link, lege regel = nieuwe alinea, regels die met `- ` beginnen = opsomming.
+
+## Pagina toevoegen of archiveren
+1. Ga naar **Extra pagina's** → **Pagina**.
+2. Vul de naam in het menu, het webadres (alleen kleine letters en streepjes) en de bovenkant in, en voeg secties toe.
+3. Publiceer. Na ongeveer een minuut staat de pagina online en in het menu.
+4. Archiveren: zet Status op "Gearchiveerd". De pagina en de links ernaartoe verdwijnen, de inhoud blijft bewaard.

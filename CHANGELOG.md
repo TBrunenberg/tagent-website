@@ -1,5 +1,10 @@
 # CHANGELOG – Tagent website
 
+## 2026-12-02
+- Bouwblokken in het beheerscherm (blocks.py). Onder "Secties per pagina": secties van Home, Diensten, Werkwijze, Over ons en Privacy verslepen, tijdelijk verbergen of weghalen, en nieuwe secties toevoegen (titel met tekst, tekst, tekst met foto, kaarten die meeschuiven/swipen, stappen, genummerde punten, statement, veelgestelde vragen, brede foto, contactblok). De bovenkant van elke pagina blijft vast.
+- "Extra pagina's": nieuwe pagina's maken met dezelfde bovenkant, menu en footer; ze komen automatisch in het menu (voor Kennismaking), in de footerkolom "Meer", in de sitemap en llms.txt. Status "Gearchiveerd" haalt de pagina en alle links ernaartoe offline, zonder iets te verwijderen.
+- Zonder wijzigingen in het beheerscherm is de site byte voor byte gelijk aan het ontwerp (gecontroleerd). Testpagina met alle blokken: geen overlap op 390 en 1440 px.
+
 ## 2026-11-29
 - Telefoonversie compacter (alleen ≤760 px, computer ongewijzigd): proceskaarten, diensten en "Voor elke zaak" als swipebare kaarten met bolletjes; graphics op mobiel kleiner; scroll-statement korter; vijf stappen in twee kolommen; minder witruimte; compacte footer zonder dubbele CTA en woordmerk. Home van 19,5 naar 10,6 schermlengtes, Diensten van 9,8 naar 3,7, Over ons van 10 naar 8.
 
