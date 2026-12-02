@@ -1,22 +1,28 @@
-# Volgorde van de secties op deze pagina. Beheer via /admin (Secties per pagina).
 secties:
-- type: vast
-  sectie: alles-gaat-mee-behalve-de-verouderde-uit
-- type: vast
-  sectie: beeld-voor-en-na
-- type: vast
-  sectie: strook-restaurants-cafes-kapsalons
-- type: vast
-  sectie: een-website-is-de-eerste-kennismaking-me
-- type: vast
-  sectie: van-eerste-ontwerp-tot-eigen-beheer
-- type: vast
-  sectie: de-techniek-ook-geregeld
-- type: vast
-  sectie: voor-elke-zaak
-- type: vast
-  sectie: in-vijf-stappen-online
-- type: vast
-  sectie: afspraken-die-kloppen
-- type: vast
-  sectie: begin-met-een-gesprek
+  - type: vast
+    sectie: alles-gaat-mee-behalve-de-verouderde-uit
+  - type: vast
+    sectie: beeld-voor-en-na
+  - type: vast
+    sectie: strook-restaurants-cafes-kapsalons
+  - type: vast
+    sectie: een-website-is-de-eerste-kennismaking-me
+  - type: vast
+    sectie: van-eerste-ontwerp-tot-eigen-beheer
+  - type: vast
+    sectie: de-techniek-ook-geregeld
+  - type: vast
+    sectie: voor-elke-zaak
+  - type: vast
+    sectie: in-vijf-stappen-online
+  - type: vast
+    sectie: afspraken-die-kloppen
+  - type: vast
+    sectie: begin-met-een-gesprek
+  - type: stappen
+    achtergrond: donker
+    verbergen: false
+    titel: testtitel
+    stappen:
+      - titel: test
+      - titel: test
