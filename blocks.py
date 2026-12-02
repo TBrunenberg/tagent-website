@@ -443,7 +443,7 @@ def decap_collections():
             {"label": "Tijdelijk verbergen", "name": "verbergen", "widget": "boolean", "default": False, "required": False}]}
         files.append({"label": PAGE_LABEL[name], "name": SECTION_PAGES[name], "file": f"content/secties/{SECTION_PAGES[name]}.yml", "fields": [
             {"label": "Secties (onder de bovenkant)", "name": "secties", "widget": "list", "types": [vast] + block_types(),
-             "hint": "Versleep om de volgorde te veranderen. Weghalen of 'Tijdelijk verbergen' = niet tonen. Een weggehaalde ontwerpsectie terugzetten: 'Bestaande sectie' toevoegen en kiezen."}]})
+             "hint": "Een nieuwe sectie komt onderaan de lijst (dus onderaan de pagina, onder het contactblok): versleep hem naar de juiste plek. Na publiceren staat het binnen 1-2 minuten online; zie je het niet, ververs dan met Ctrl+F5 (de browser kan tot 10 minuten de oude versie tonen). Versleep om de volgorde te veranderen. Weghalen of 'Tijdelijk verbergen' = niet tonen. Een weggehaalde ontwerpsectie terugzetten: 'Bestaande sectie' toevoegen en kiezen."}]})
     pages = {"label": "Extra pagina's", "name": "extra_paginas", "label_singular": "Pagina", "folder": "content/extra-paginas",
              "create": True, "delete": True, "extension": "yml", "format": "yml", "slug": "{{slug}}", "identifier_field": "titel",
              "summary": "{{titel}} · {{status}}", "fields": [
@@ -456,7 +456,7 @@ def decap_collections():
                  {"label": "Bovenkant: titel", "name": "hero_titel", "widget": "text", "hint": "Elke regel wordt een regel in de grote titel. " + TIP},
                  {"label": "Bovenkant: tekst", "name": "hero_tekst", "widget": "text", "required": False},
                  {"label": "Bovenkant: achtergrondfoto", "name": "hero_foto", "widget": "image", "required": False, "choose_url": False, "hint": "Leeg = standaardfoto in de huisstijl."},
-                 {"label": "Secties", "name": "blokken", "widget": "list", "types": block_types(), "hint": "Voeg secties toe, versleep ze of haal ze weg."},
+                 {"label": "Secties", "name": "blokken", "widget": "list", "types": block_types(), "hint": "Voeg secties toe, versleep ze of haal ze weg. Na publiceren staat de pagina binnen 1-2 minuten online op tagent.nl/<webadres>.html en in het menu; zie je hem niet, ververs dan met Ctrl+F5."},
                  {"label": "Vindbaarheid in Google", "name": "seo", "widget": "object", "collapsed": True, "required": False, "fields": [
                      {"label": "Paginatitel", "name": "titel", "widget": "string", "required": False},
                      {"label": "Omschrijving", "name": "omschrijving", "widget": "text", "required": False}]},
